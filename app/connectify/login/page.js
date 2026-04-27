@@ -22,14 +22,18 @@ export default function Signin() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const normalizedEmail = form.email.trim().toLowerCase();
 
-    if (!form.email || !form.password) {
+    if (!normalizedEmail || !form.password) {
       toast.error("Email and password are required");
       return;
     }
 
     try {
-      const data = await loginUser(form).unwrap();
+      const data = await loginUser({
+        email: normalizedEmail,
+        password: form.password,
+      }).unwrap();
       toast.success(data?.message || "Login successful");
       router.push("/connectify/dashboard");
     } catch (error) {
@@ -40,10 +44,8 @@ export default function Signin() {
   return (
     <div className="container-fluid vh-100">
       <div className="row h-100">
-
         {/* LEFT SIDE (60%) */}
         <div className="col-md-7 d-flex flex-column px-5 pt-4">
-
           {/* HEADER */}
           <div className="d-flex align-items-center mb-5">
             <Image
@@ -58,10 +60,11 @@ export default function Signin() {
 
           <div className="mx-auto" style={{ maxWidth: "500px", width: "100%" }}>
             <h2 className="fw-bold">Welcome back</h2>
-            <p className="text-muted mb-4">Login to continue to your dashboard</p>
+            <p className="text-muted mb-4">
+              Login to continue to your dashboard
+            </p>
 
             <form onSubmit={handleSubmit}>
-
               <div className="mb-3">
                 <label className="form-label">Email</label>
                 <input
@@ -89,7 +92,9 @@ export default function Signin() {
                     style={{ cursor: "pointer" }}
                     onClick={() => setShowPassword(!showPassword)}
                   >
-                    <i className={`bi ${showPassword ? "bi-eye-slash" : "bi-eye"}`}></i>
+                    <i
+                      className={`bi ${showPassword ? "bi-eye-slash" : "bi-eye"}`}
+                    ></i>
                   </span>
                 </div>
               </div>
@@ -105,26 +110,27 @@ export default function Signin() {
 
             <div className="text-center mt-3">
               <span className="text-muted">Don't have an account? </span>
-              <Link href="/connectify/signin" className="text-primary fw-semibold text-decoration-none">
+              <Link
+                href="/connectify/signin"
+                className="text-primary fw-semibold text-decoration-none"
+              >
                 Sign up
               </Link>
             </div>
-
           </div>
         </div>
 
         {/* RIGHT SIDE */}
         <div className="col-md-5 p-0 d-none d-md-block">
           <Image
-            src="/uploads/signin.jpg"
-            alt="signup"
+            src="/uploads/aa.jpg"
+            alt="signupp"
             width={800}
             height={1000}
             className="w-100 h-100"
             style={{ objectFit: "cover" }}
           />
         </div>
-
       </div>
     </div>
   );

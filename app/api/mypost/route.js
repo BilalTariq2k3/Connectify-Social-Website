@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import connectDB from "../../../lib/mongodb";
 import Post from "../../../model/post";
 import { verifyAuthToken } from "../../../lib/jwt";
+import { attachReactionSummary } from "../../../lib/reactionSummary";
+import { attachCommentSummary } from "../../../lib/commentSummary";
 
 async function getAuthUser(req) {
   const token = req.cookies.get("token")?.value;
@@ -59,10 +61,14 @@ export async function GET(req) {
     }
 
     const posts = await Post.find({ userId: session.userId })
+      .populate("userId", "username profileImage")
       .sort({ createdAt: -1 })
       .lean();
 
-    return NextResponse.json({ data: posts }, { status: 200 });
+    const postsWithReactions = await attachReactionSummary(posts, session.userId);
+    const postsWithMeta = await attachCommentSummary(postsWithReactions);
+
+    return NextResponse.json({ data: postsWithMeta }, { status: 200 });
   } catch (error) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }

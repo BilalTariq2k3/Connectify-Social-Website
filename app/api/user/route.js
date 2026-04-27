@@ -8,8 +8,8 @@ export async function GET(req) {
     await connectDB();
 
     const { searchParams } = new URL(req.url);
-    const username = searchParams.get("username");
-    const email = searchParams.get("email");
+    const username = searchParams.get("username")?.trim();
+    const email = searchParams.get("email")?.trim().toLowerCase();
 
     if (!username && !email) {
       return NextResponse.json(
@@ -50,6 +50,10 @@ export async function POST(req) {
 
     const body = await req.json();
     let { name, username, email, password, dob } = body;
+
+    name = String(name || "").trim();
+    username = String(username || "").trim();
+    email = String(email || "").trim().toLowerCase();
 
     // ❌ validation: empty fields check
     if (!name || !username || !email || !password || !dob) {

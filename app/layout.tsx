@@ -5,6 +5,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap-icons/font/bootstrap-icons.css";
 import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer } from "react-toastify";
+import { Toaster } from "react-hot-toast";
 import ReduxProvider from "./provider";
 
 const geistSans = Geist({
@@ -44,6 +45,7 @@ export default function RootLayout({
           pauseOnHover
           draggable
         />
+        <Toaster position="top-right" />
       </body>
     </html>
   );

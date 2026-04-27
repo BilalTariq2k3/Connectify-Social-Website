@@ -58,7 +58,7 @@ export default function Signin() {
   };
 
   const checkEmailAvailability = async () => {
-    const email = form.email.trim();
+    const email = form.email.trim().toLowerCase();
 
     if (!email) return;
 
@@ -78,7 +78,7 @@ export default function Signin() {
 
   const verifyAvailabilityBeforeSubmit = async () => {
     const username = form.username.trim();
-    const email = form.email.trim();
+    const email = form.email.trim().toLowerCase();
 
     const data = await checkUserAvailability({ username, email }).unwrap();
 
@@ -148,6 +148,9 @@ export default function Signin() {
 
       const payload = { ...form };
       delete payload.confirmPassword;
+      payload.name = payload.name.trim();
+      payload.username = payload.username.trim();
+      payload.email = payload.email.trim().toLowerCase();
 
       const response = await createUser(payload).unwrap();
       toast.success(response?.message || "Account created successfully 🎉");
